@@ -36,7 +36,6 @@ menu:
 enableGitInfo: true
 
 params:
-  supportWidget: true # Buy Me a Coffee floating widget (blog and QuickRef only)
   author: "Eganathan R (Eknath)"
   env: production
   assets:
