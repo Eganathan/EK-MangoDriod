@@ -6,14 +6,14 @@
 {{- end -}}
 
 <script>document.documentElement.dataset.themeAdapter = 'papermod';document.documentElement.dataset.theme = 'dark';</script>
-<script src="{{ "js/ek-theme-preference.js" | relURL }}?v=shared-theme-2"></script>
+<script src="{{ partial "asset-url.html" "js/ek-theme-preference.js" }}"></script>
   <link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ "css/ek-tokens.css" | relURL }}?v=shared-tokens-2">
-<link rel="stylesheet" href="{{ "css/ek-theme.css" | relURL }}?v=shared-theme-2">
-<link rel="stylesheet" href="{{ "css/blog.css" | relURL }}?v=blog-icons-1">
-<link rel="stylesheet" href="{{ "css/ek-header.css" | relURL }}?v=shared-header-4">
-<script src="{{ "js/ek-theme.js" | relURL }}?v=shared-theme-2" defer></script>
+<link rel="stylesheet" href="{{ partial "asset-url.html" "css/ek-tokens.css" }}">
+<link rel="stylesheet" href="{{ partial "asset-url.html" "css/ek-theme.css" }}">
+<link rel="stylesheet" href="{{ partial "asset-url.html" "css/blog.css" }}">
+<link rel="stylesheet" href="{{ partial "asset-url.html" "css/ek-header.css" }}">
+<script src="{{ partial "asset-url.html" "js/ek-theme.js" }}" defer></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
 {{ if not hugo.IsServer }}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-MVDW52KZVB");addEventListener("load",function(){var go=function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-MVDW52KZVB";document.head.appendChild(s)};"requestIdleCallback"in window?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2500)});</script>
