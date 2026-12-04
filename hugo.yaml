@@ -39,11 +39,11 @@ params:
   author: "Eganathan R (Eknath)"
   env: production
   assets:
-    favicon: "/favicon.svg?v=3"
-    favicon16x16: "/favicon-16x16.png?v=3"
-    favicon32x32: "/favicon-32x32.png?v=3"
-    apple_touch_icon: "/apple-touch-icon.png?v=3"
-    safari_pinned_tab: "/safari-pinned-tab.svg?v=3"
+    favicon: "/favicon.svg?v=4"
+    favicon16x16: "/favicon-16x16.png?v=4"
+    favicon32x32: "/favicon-32x32.png?v=4"
+    apple_touch_icon: "/apple-touch-icon.png?v=4"
+    safari_pinned_tab: "/safari-pinned-tab.svg?v=4"
   mainSections: ["posts"]
   rssSections: ["posts"]
   ShowLastMod: true
@@ -54,7 +54,7 @@ params:
   description: "I write about Software-Development,Kotlin, Compose, Android and everything that interests me."
   keywords: [Blog, Android, Kotlin,Zoho,Eganathan,Google, Tech, Software Development]
   homeInfoParams:
-    Title: Field notes.
+    Title: MangoDriod/Blog
     Content: "MangoDriod is where I think through software, systems, and the changing practice of engineering. I write about architecture, multiplatform development, and my experiments with AI-assisted workflows—including the decisions, trade-offs, and unfinished questions behind them."
 
   socialIcons:
