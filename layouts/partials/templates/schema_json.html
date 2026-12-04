@@ -6,6 +6,7 @@
   "name": {{ site.Title }},
   "url": {{ site.Home.Permalink }},
   "description": {{ site.Params.description | plainify | truncate 180 | safeHTML }},
+  "founder": {"@type":"Person","name":"Eganathan R","alternateName":"Eknath","url":"https://eknath.dev/","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Zoho"}},
   {{- if (eq site.Params.schema.publisherType "Person") }}
   "image": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
   {{- else }}
