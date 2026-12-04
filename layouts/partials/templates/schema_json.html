@@ -2,23 +2,21 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
+  "@type": "Blog",
   "name": {{ site.Title }},
   "url": {{ site.Home.Permalink }},
   "description": {{ site.Params.description | plainify | truncate 180 | safeHTML }},
-  "founder": {"@type":"Person","name":"Eganathan R","alternateName":"Eknath","url":"https://eknath.dev/","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Zoho"}},
-  {{- if (eq site.Params.schema.publisherType "Person") }}
-  "image": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
-  {{- else }}
-  "logo": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
-  {{- end }}
-  "sameAs": [
-    {{- if site.Params.schema.sameAs }}
-      {{ range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ trim $e " " }}{{ end }}
-    {{- else}}
-      {{ range $i, $e := site.Params.SocialIcons }}{{ if $i }}, {{ end }}{{ trim $e.url " " | safeURL }}{{ end }}
-    {{- end}}
-  ]
+  "image": {{ "social-card.png" | absURL }},
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Eganathan R",
+    "alternateName": "Eknath",
+    "url": "https://eknath.dev/",
+    "jobTitle": "Software Engineer",
+    "worksFor": {"@type": "Organization", "name": "Zoho"},
+    "sameAs": ["https://github.com/Eganathan", "https://www.linkedin.com/in/eganathan/", "https://x.com/eknath_dev", "https://stackoverflow.com/users/6462865/eknath", "https://g.dev/eknath"]
+  }
 }
 </script>
 {{- else if (or .IsPage .IsSection) }}
@@ -115,12 +113,9 @@
     "@id": {{ .Permalink | safeHTML }}
   },
   "publisher": {
-    "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
-    "name": {{ site.Title }},
-    "logo": {
-      "@type": "ImageObject",
-      "url": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }}
-    }
+    "@type": "Person",
+    "name": "Eganathan R",
+    "url": "https://eknath.dev/"
   }
 }
 </script>
