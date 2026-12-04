@@ -51,7 +51,9 @@ params:
   disableThemeToggle: true # shared header/JS owns theme switching
   hideFooter: true # shared footer supplied by extend_footer
   title: MangoDriod-A personal Tech Blog of Eknath
-  description: "I write about Software-Development,Kotlin, Compose, Android and everything that interests me."
+  description: "MangoDriod: engineering notes by Eganathan R (Eknath) on software architecture, multiplatform development and AI-assisted workflows."
+  homeTitle: "MangoDriod · Engineering notes by Eknath"
+  images: ["social-card.png"]
   keywords: [Blog, Android, Kotlin,Zoho,Eganathan,Google, Tech, Software Development]
   homeInfoParams:
     Title: MangoDriod/Blog
