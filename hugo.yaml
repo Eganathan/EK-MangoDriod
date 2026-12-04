@@ -96,8 +96,6 @@ outputs:
 services:
   rss:
     limit: -1
-  googleAnalytics:
-    id: "G-MVDW52KZVB"
 
 markup:
   goldmark:
