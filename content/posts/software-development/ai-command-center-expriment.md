@@ -57,7 +57,7 @@ Almost everything in `.ops/` is plain Markdown. Humans read it in any editor; AI
 
 ## What Changed Between v1 and Now (Trimming the Bloat)
 
-![Early v1 Command Center Dashboard prototype — aggregating git status, quick links, and docs in one tab.](/img/command-center-images/cce-home.png)
+![Early v1 Command Center Dashboard prototype — aggregating git status, quick links, and docs in one tab.](/img/command-center-images/cce-home.webp)
 
 When I first published this experiment in April 2026, I bolted on everything I thought could save tokens or tab switches:
 - **Local RAG via Ollama + Mistral 7B + LanceDB** wired over MCP to answer basic lookup questions offline.
@@ -86,7 +86,7 @@ When a fresh agent session starts, reading `.ops/now.md` and `.ops/projects.json
 
 ### 2. Per-Project Backlogs (`.ops/todo/backlog/<project>.md`)
 
-![Per-project Markdown backlogs — keeping priorities and interactive checkboxes close to the code.](/img/command-center-images/cce-todos.png)
+![Per-project Markdown backlogs — keeping priorities and interactive checkboxes close to the code.](/img/command-center-images/cce-todos.webp)
 
 Each project gets one plain-Markdown checklist file. No Jira tickets, no context switching. Both I and any coding agent can read or check off tasks directly in the file, and the local dashboard exposes interactive checkboxes that persist straight to disk.
 
