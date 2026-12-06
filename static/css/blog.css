@@ -28,7 +28,7 @@ body.list,body.dark.list {
 .social-icons a { color:var(--ek-accent);display:inline-flex;align-items:center;justify-content:center;padding:8px;border-radius:10px;transition:background-color .15s ease,transform .15s ease; }
 .social-icons a:hover { background:var(--ek-soft);transform:translateY(-1px);box-shadow:none; }
 .social-icons a svg { width:22px;height:22px;display:block; }
-.post-entry { background:var(--ek-panel);border:1px solid var(--ek-border);border-radius:20px;padding:26px 30px;margin-bottom:20px;box-shadow:var(--ek-shadow);backdrop-filter:blur(12px); }
+.post-entry { background:var(--ek-panel);border:1px solid var(--ek-border);border-radius:var(--ek-radius-card,12px);padding:26px 30px;margin-bottom:20px;box-shadow:var(--ek-shadow);backdrop-filter:blur(12px); }
 .entry-header h2 { color:var(--ek-text);font-size:23px;letter-spacing:-.025em;line-height:1.4; }
 .entry-content { margin:12px 0;color:var(--ek-muted);font-size:13px;line-height:1.9; }
 .entry-content p { color:var(--ek-muted); }
@@ -72,7 +72,7 @@ body.list,body.dark.list {
 @media(max-width:600px) { .main { width:calc(100% - 32px);padding-top:28px; }.blog-menu{gap:18px;padding:12px 0;}.blog-menu a{font-size:11px}.post-entry{padding:22px 18px;border-radius:16px}.entry-header h2{font-size:20px}.post-header{padding:24px 20px}.post-content{font-size:15px}.post-content h2{font-size:23px}.home-info .entry-content{font-size:13px}.site-header .brand{font-size:16px} }
 .notebook-role { color:var(--ek-accent);font-size:11px;margin-bottom:14px; }
 .home-info .writing-note { font-size:11px;color:var(--ek-muted);opacity:.85;line-height:1.9; }
-.post-entry,.post-header { border-radius:10px;box-shadow:none;backdrop-filter:none; }
-.home-info .entry-header h1 { font-size:clamp(42px,6vw,66px);font-weight:800;letter-spacing:-.06em; }
+.post-entry,.post-header { border-radius:var(--ek-radius-card,12px);box-shadow:none;backdrop-filter:none; }
+.home-info .entry-header h1 { font-size:var(--ek-fs-hero);font-weight:800;letter-spacing:-.055em; }
 .entry-header h2,.post-title { font-weight:800; }
 .notebook-role { text-transform:uppercase;letter-spacing:.08em;font-size:10px; }
