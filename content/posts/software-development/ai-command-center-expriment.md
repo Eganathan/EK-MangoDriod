@@ -24,7 +24,7 @@ Out of that frustration, I built what I called the **Command Center**—original
 This is the rewritten blueprint: what the Command Center is, what I threw out from v1, and how I run multiple independent projects with AI coding agents today.
 
 
-> **Update, December 2026:** the `.ops/` folder described below has since been replaced by a tool I built, **Keel**, which keeps the same idea (plain files above your repositories that people and agents share) but checks the rules instead of only describing them. The newer write-up is [Keel: The Next Version of My Command Center, Now Running It](/posts/software-development/keel-from-folder-of-markdown-to-a-workspace-agents-can-trust/). This post stays as the original idea and the reasoning behind it.
+> **Update, December 2026:** the `.ops/` folder described below has since been replaced by a tool I built, **Keel**, which keeps the same idea (plain files above your repositories that people and agents share) but checks the rules instead of only describing them. The newer write-up is [Keel: My Command Center, With the Rules Enforced](/posts/software-development/keel-from-folder-of-markdown-to-a-workspace-agents-can-trust/). This post stays as the original idea and the reasoning behind it.
 
 ---
 

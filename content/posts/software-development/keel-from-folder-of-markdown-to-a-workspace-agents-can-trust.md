@@ -1,11 +1,11 @@
 ---
 date: '2026-12-06T21:00:00+05:30'
-lastmod: '2026-12-06T21:00:00+05:30'
+lastmod: '2026-12-06T22:10:00+05:30'
 draft: false
-title: 'Keel: The Next Version of My Command Center, Now Running It'
+title: 'Keel: My Command Center, With the Rules Enforced'
 categories: ["software-development", "AI"]
 tags: ['software-development', 'ai', 'agents', 'mcp', 'claude-code', 'tools', 'workflow', 'python']
-description: "My Command Center worked for months as a folder of Markdown. Keel is the same idea with the rules checked by software, and the Command Center now runs on it: a shared workspace of todos, changelogs and saved scripts for people and coding agents, plus a Telegram bridge for Claude Code."
+description: "My Command Center was a folder of Markdown for months. Keel is the same idea with the rules checked by software, and the Command Center now runs on it."
 ShowToc: true
 ---
 
@@ -17,7 +17,9 @@ The Command Center worked. It carried me through a hard handover, and I would st
 
 So I built the next version as software. It is called **Keel**, it is open source, and it is in alpha. **My own EK Command Center, the one from that post, now runs on it**, with the same independent repositories underneath and the `.ops/` folder gone.
 
-This post explains what Keel is, why I moved, the decisions that mattered and what I got wrong. It is an explanation, not a tutorial: read it if you run coding agents across more than one repository and want to know whether a tool like this is worth it. If you want to try it at once, skip to [Try It](#try-it).
+This post explains what Keel is, why I moved, the decisions that mattered and what I got wrong. It is an explanation, not a tutorial.
+
+**This is for you if** you run coding agents across more than one repository, keep your plans and todos in plain files, and want to know whether a tool that checks the rules is worth moving to. **It is not for you if** you use one repository with one agent and a short todo list: a checklist file is enough. If you want to try it at once, skip to [Try It](#try-it).
 
 **Words used below.** An **agent** is an AI coding assistant such as Claude Code. **MCP** (Model Context Protocol) is a standard way for an agent to call a program's functions, which it calls *tools*. A **hook** is a script the agent runs automatically at a moment such as the start of a session or when it stops. A **briefing** is the short summary of what is in flight that an agent reads first.
 
@@ -118,7 +120,7 @@ I did not flip a switch. I moved the Command Center itself onto Keel on 4 Decemb
 1. **Try it on a copy first.** The real hub stays untouched until the copy behaves, and the copy leaves out the per-machine `local/` folder so nothing private travels with it.
 2. **Create the workspace and register the projects.** `keel init --preset command-center` makes the collections (todos, a changelog with statuses, work by stage, docs, projects), and `keel discover --apply` found the six site repositories and registered them as projects. They stay independent Git submodules, exactly as before.
 3. **Bring the content in, not the format.** The backlogs became todos with a state, priority and project. The dated receipts became changelog rows. The Markdown that explains *why* (memos, project guides, the style guide) did not move into JSON at all: it stayed Markdown in `docs/`, and Keel keeps a docs index that points at it and notices when a doc has gone stale compared with the code it describes.
-4. **Repoint, then delete.** Once Keel's links pointed at the new locations, one commit removed `.ops/`: live docs to `docs/`, scripts and tests to `scripts/` and `tests/`, config to `config/`, and the dashboard dropped. 116 files changed, about 640 lines gone and 74 added. The hub now holds 77 todos, 30 changelog rows, 35 docs and 6 projects in Keel, and the `AGENTS.md` shrank to the rules that still need saying.
+4. **Repoint, then delete.** Once Keel's links pointed at the new locations, one commit removed `.ops/`: live docs to `docs/`, scripts and tests to `scripts/` and `tests/`, config to `config/`, and the dashboard dropped. 116 files changed, about 640 lines gone and 74 added. On the day of the move the hub held 77 todos, 30 changelog rows, 35 docs and 6 projects in Keel, and the `AGENTS.md` shrank to the rules that still need saying.
 
 **What blocked me from doing it sooner** is the honest part. A migration only works when the new tool does everything the old one did that you still use. Mine could not, at first:
 
