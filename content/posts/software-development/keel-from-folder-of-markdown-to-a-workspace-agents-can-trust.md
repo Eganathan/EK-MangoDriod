@@ -103,13 +103,16 @@ Approved actions show up as real Claude Code slash commands. An action can also 
 
 ## Decision 5: Reach Me Where I Am
 
-The change I use most is small. When Claude Code stops, needs my permission or hits an error, a message arrives on my phone. If I reply, the reply continues the same session. I wired that up by hand in my earlier setup, and it taught me three things that Keel now builds in:
+The change I use most is small. When Claude Code stops, needs my permission or hits an error, a message arrives on my phone. If I reply, the reply continues the same session. I wired that up by hand in my earlier setup, and it taught me four things that Keel now builds in:
 
 1. **A waiting hook can hold a session hostage.** My old version waited for a reply while background agents were still finishing, and their reports only arrived after I pressed Esc. Keel's version waits only while I am away from the keyboard, stops the moment I come back, does not wait while background work is running, and ends cleanly on Esc, inside a hard time limit.
 2. **Several projects need addressing.** A reply goes to the project whose message you replied to, or to `@project`, never to a guess.
 3. **When something sticks you need a record.** Keel keeps a tiny log (about 20 KB, newest lines kept, oldest dropped) of what each hook did and when, with facts only and never message text.
+4. **Show progress without talking.** My message gets a 👀 when it arrives and a 👌 when it reaches Claude, and the chat shows "typing" while Claude works. Claude's reply arrives formatted (bold, code, tables), not as raw Markdown symbols, and if Telegram refuses the formatting Keel sends the same words as plain text.
 
-I set it up once for the whole machine, and every project, new ones included, uses it with no further work.
+Keel also only takes what is meant for it: a reply to one of its messages, `@project`, one of its own commands, or a plain message while one of its sessions waits. Everything else in the chat is left alone, so another tool sharing it is not emptied. (Two programs reading the *same* bot can still clash, because Telegram gives each message to one reader. The fix is a bot of its own for each.)
+
+I set it up once for the whole machine, and every project, new ones included, uses it with no further work. It is one command, and it asks for the bot's token without showing it.
 
 ---
 
@@ -138,7 +141,8 @@ Some of this is still not done: bringing working rules over from `CLAUDE.md`-sty
 
 - **I built tools, not a harness.** For a while Keel gave agents capabilities and nothing made them reach for them. A tool the agent uses only when asked is not much of a workflow. The fix is to put the rules in hooks that run on their own (session start, stop, tool events) instead of hoping a model reads a paragraph. That work is next.
 - **My first Telegram setup took four steps nobody would do.** Export a variable, save it in the keychain, find a chat id, install hooks. It is now one command that asks for the token, waits for you to message the bot, and does the rest.
-- **I trusted tests over the real thing.** The tests passed, and then my own machine showed two programs reading one bot at once. I added a status command that says what is installed and warns about exactly that.
+- **I trusted tests over the real thing.** The tests passed, and then my own machine showed two programs reading one bot at once. I added a status command that says what is installed, and now only notes it, because telling a person to remove their other tools is the wrong default.
+- **I left a testing switch on.** To try the reply flow at my desk I set the hook to wait after every stop. I forgot to set it back, and from then on every stop held the terminal until I pressed Esc. The log showed it in one glance, and the fix is that the setting now ends by itself after an hour, and a wait that is already running follows a setting you change.
 
 ---
 
