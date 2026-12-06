@@ -754,3 +754,27 @@ h1,h2,h3,.brand { font-family:var(--ek-font-display); }
 .hover-card:hover { border-color:var(--ek-accent);box-shadow:none; }
 .prose pre { border-radius:8px; }
 @media(prefers-reduced-motion:no-preference) { .hover-card:hover { transform:translateY(-2px);border-color:var(--ek-accent);box-shadow:none; } }
+
+/* Area switch: peer areas of one site (for example QuickRef References and Skills), a pill control. Markup: ek-area-switch.html */
+.ek-areabar { display:flex;align-items:center;gap:10px;margin:26px 0 0; }
+.ek-back { display:inline-flex;align-items:center;justify-content:center;flex:none;width:58px;height:58px;border:1px solid var(--ek-border);border-radius:999px;background:var(--ek-panel);color:var(--ek-text);transition:background-color .15s ease,border-color .15s ease,transform .1s ease; }
+.ek-back svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round; }
+.ek-back:hover { background:var(--ek-soft);border-color:var(--ek-accent); }
+.ek-back:active { transform:scale(.94); }
+.ek-back:focus-visible { outline:2px solid var(--ek-accent);outline-offset:2px; }
+.ek-areas { display:flex;flex-wrap:wrap;gap:6px;width:fit-content;max-width:100%;margin:0;padding:6px;border:1px solid var(--ek-border);border-radius:999px;background:var(--ek-panel); }
+.ek-area { display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;color:var(--ek-muted);text-decoration:none;transition:background-color .15s ease,color .15s ease; }
+.ek-area:hover { background:var(--ek-soft);color:var(--ek-text); }
+.ek-area:focus-visible { outline:2px solid var(--ek-accent);outline-offset:2px; }
+.ek-area[aria-current="page"] { background:var(--ek-button-fill);color:var(--ek-button-text); }
+.ek-area-title { display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1; }
+.ek-area-count { min-width:26px;padding:4px 8px;border-radius:999px;background:var(--ek-soft);color:var(--ek-muted);font-size:12px;font-weight:700;letter-spacing:0;text-align:center; }
+.ek-area[aria-current="page"] .ek-area-count { background:rgba(255,255,255,.22);color:inherit; }
+@media (max-width:480px) { .ek-areas { width:auto;flex:1;min-width:0; } .ek-area { flex:1;justify-content:center;padding:0 12px; } }
+
+/* Secondary menu: the slim row of text links under the main header (the Blog's menu look). Markup: ek-subnav.html */
+.ek-subnav { display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--ek-border); }
+.ek-subnav a { color:var(--ek-muted);font-size:12px; }
+.ek-subnav a:hover,.ek-subnav a[aria-current] { color:var(--ek-accent); }
+@media (max-width:900px) { .ek-subnav { gap:18px; } }
+@media (max-width:600px) { .ek-subnav { gap:18px;padding:12px 0; } .ek-subnav a { font-size:11px; } }
