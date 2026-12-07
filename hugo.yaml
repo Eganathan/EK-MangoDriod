@@ -1,7 +1,7 @@
 enableRobotsTXT: true
 baseURL: "https://md.eknath.dev"
 languageCode: en-us
-title: MangoDriod
+title: Blog
 theme: ["PaperMod"]
 powered: "no"
 
@@ -50,14 +50,14 @@ params:
   defaultTheme: dark
   disableThemeToggle: true # shared header/JS owns theme switching
   hideFooter: true # shared footer supplied by extend_footer
-  title: MangoDriod-A personal Tech Blog of Eknath
-  description: "MangoDriod, a blog by Eganathan R (Eknath) on software architecture, multiplatform development and AI-assisted workflows."
-  homeTitle: "MangoDriod · A blog by Eknath"
+  title: Blog · A personal tech blog by Eknath
+  description: "A blog by Eganathan R (Eknath) on software architecture, multiplatform development and AI-assisted workflows."
+  homeTitle: "Blog · Eknath"
   images: ["social-card.png"]
   keywords: [Blog, Android, Kotlin,Zoho,Eganathan,Google, Tech, Software Development]
   homeInfoParams:
-    Title: MangoDriod/Blog
-    Content: "MangoDriod is where I think through software, systems, and the changing practice of engineering. I write about architecture, multiplatform development, and my experiments with AI-assisted workflows—including the decisions, trade-offs, and unfinished questions behind them."
+    Title: Blog
+    Content: "This is where I think through software, systems, and the changing practice of engineering. I write about architecture, multiplatform development, and my experiments with AI-assisted workflows—including the decisions, trade-offs, and unfinished questions behind them."
 
   socialIcons:
     - name: "X"

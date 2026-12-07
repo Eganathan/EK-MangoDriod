@@ -2,7 +2,7 @@
 
 > {{ .Site.Params.description | default .Site.Params.homeInfoParams.Content }}
 
-MangoDriod is a blog by Eknath about architecture, multiplatform development and working with AI coding agents, including the decisions and trade-offs behind them. Posts are listed newest first, with a short summary.
+This is a blog by Eknath about architecture, multiplatform development and working with AI coding agents, including the decisions and trade-offs behind them. Posts are listed newest first, with a short summary.
 
 ## Posts
 {{ range (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
