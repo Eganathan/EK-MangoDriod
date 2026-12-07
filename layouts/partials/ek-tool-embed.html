@@ -1,0 +1,12 @@
+{{- /* Generated from Command Center shared/site-theme/ek-tool-embed.html. Do not edit the copy.
+   One live tool from tools.eknath.dev, shown on a page. Arguments: url (the present-mode link), title, height (a starting height in pixels; the tool reports its real height), caption (optional). */ -}}
+{{- /* In the local preview (hugo serve) the frame uses the local Tools site, so a change to a tool can be seen at once. */ -}}
+{{- $url := .url -}}
+{{- if hugo.IsServer }}{{ $url = replace $url "https://tools.eknath.dev" "http://localhost:1319" }}{{ end -}}
+{{- $title := .title | default "A tool from tools.eknath.dev" -}}
+{{- $open := $url | replaceRE "&mode=present$" "" | replaceRE "#mode=present&" "#" -}}
+<figure class="ek-tool">
+  <div class="ek-tool-head"><strong>{{ $title }}</strong><a class="ek-btn ek-btn-sm" href="{{ $open }}" target="_blank" rel="noopener">Open in Tools ↗</a></div>
+  <iframe src="{{ $url }}" title="{{ $title }}" loading="lazy" style="height:{{ .height | default 420 }}px"></iframe>
+  {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

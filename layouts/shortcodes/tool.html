@@ -1,0 +1,25 @@
+{{- /* Generated from Command Center shared/site-theme/ek-tool-shortcode.html. Do not edit the copy.
+   Put a live tool in an article. The tool's own inputs are the other arguments:
+
+     {{< tool name="flow" steps="Plan -> Build -> Test -> Ship" loop="3>2" title="How a change ships"  />}}
+
+   or write the main input as the body:
+
+     {{< tool name="diagram" title="How a request flows" >}}
+     Browser -> API: HTTPS
+     API -> DB: SQL
+     {{< /tool >}}
+
+   name (required), title, height and caption are for the embed; everything else goes to the tool. */ -}}
+{{- $primaries := dict "checklist" "items" "pie-chart" "data" "bar-chart" "data" "flow" "steps" "table-viewer" "table" "decision-matrix" "options" "timeline" "events" "reach-matrix" "links" "failure-table" "rows" "capacity-calculator" "" "journey" "steps" "stats" "metrics" "compare" "rows" "lookup" "ranges" "sequence" "messages" "diagram" "spec" "palette" "color" "percentage" "a" -}}
+{{- $name := .Get "name" -}}
+{{- if not $name }}{{ errorf "tool shortcode: name is required (%s)" .Position }}{{ end -}}
+{{- if not (isset $primaries $name) }}{{ errorf "tool shortcode: there is no tool called %q (%s). Tools: checklist, pie-chart, bar-chart, flow, table-viewer, decision-matrix, timeline, reach-matrix, failure-table, capacity-calculator, journey, stats, compare, lookup, sequence, diagram, palette, percentage" $name .Position }}{{ end -}}
+{{- $params := dict -}}
+{{- range $k, $v := .Params }}{{ if not (in (slice "name" "title" "height" "caption") $k) }}{{ $params = merge $params (dict $k (string $v)) }}{{ end }}{{ end -}}
+{{- with .Inner }}{{ $main := index $primaries $name }}{{ if $main }}{{ $params = merge $params (dict $main (trim . "\r\n ")) }}{{ else }}{{ errorf "tool shortcode: %s has no main input, so it takes no body (%s)" $name $.Position }}{{ end }}{{ end -}}
+{{- $pairs := slice -}}
+{{- range $k, $v := $params }}{{ $pairs = $pairs | append (printf "%s=%s" $k (urlquery $v)) }}{{ end -}}
+{{- $query := delimit $pairs "&" -}}
+{{- $url := printf "https://tools.eknath.dev/tools/%s/#%s%smode=present" $name $query (cond (gt (len $query) 0) "&" "") -}}
+{{- partial "ek-tool-embed.html" (dict "url" $url "title" (.Get "title") "height" (.Get "height") "caption" (.Get "caption")) -}}
