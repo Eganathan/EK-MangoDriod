@@ -1,0 +1,20 @@
+{{- /* Cover image for a post. Order: the post's own cover.image; otherwise, for posts only, one of a few generic covers,
+       chosen from the post's date and title so a post always gets the same one (a "random" cover that does not change between builds).
+       A post can set cover.wide: true to show its cover at reading width (for a screenshot people need to read).
+       Covers live in static/img/post-covers, so there is no image processing here: the file is used as it is. */ -}}
+{{- with .cxt }}
+{{- $image := .Params.cover.image }}
+{{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+{{- $generic := false }}
+{{- if and (not $image) (eq .Type "posts") }}
+  {{- $pool := slice "choosing-ai-tools" "decluttering-information" "discovering-the-unknown" "perfetto-tracing" "speech-to-text" "visualizing-ideas" "why-backends-from-scratch" }}
+  {{- $image = printf "/img/post-covers/%s.webp" (index $pool (mod (add .Date.Unix (len .Title)) (len $pool))) }}
+  {{- $generic = true }}
+{{- end }}
+{{- if (and $image (not $.isHidden)) }}
+<figure class="entry-cover{{ if .Params.cover.wide }} is-wide{{ end }}">
+  <img loading="{{ cond $.IsSingle "eager" "lazy" }}" src="{{ $image | absURL }}" alt="{{ $alt }}"{{ if $generic }} width="960" height="640"{{ end }}>
+  {{- if $.IsSingle }}{{ with .Params.cover.caption }}<p>{{ . | markdownify }}</p>{{ end }}{{ end }}
+</figure>
+{{- end }}
+{{- end -}}

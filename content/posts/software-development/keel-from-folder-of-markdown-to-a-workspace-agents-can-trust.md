@@ -7,6 +7,11 @@ categories: ["software-development", "AI"]
 tags: ['software-development', 'ai', 'agents', 'mcp', 'claude-code', 'tools', 'workflow', 'python']
 description: "My Command Center was a folder of Markdown for months. Keel is the same idea with the rules checked by software, and the Command Center now runs on it."
 ShowToc: true
+cover:
+  image: "/img/post-covers/keel-board.webp"
+  wide: true
+  alt: "The Keel web page showing a backlog as a board with four columns: Open, In progress, Testing and Done, each holding small cards with a project and a priority."
+  caption: "The Keel web page (keel ui) on a demo workspace with made-up items. Cards move between columns, and the workflow rules still apply."
 ---
 
 > **This is the companion to, and the newer version of, [The AI Command Center](/posts/software-development/ai-command-center-expriment/).** That post describes the `.ops/` folder of Markdown files; this one is what replaced it. Read that one first if you want the original idea; read this one if you want the current setup.

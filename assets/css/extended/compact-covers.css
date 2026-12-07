@@ -34,6 +34,17 @@
     height: auto;
 }
 
+.post-single > .entry-cover.is-wide {
+    max-width: 720px;
+}
+
+.post-single > .entry-cover.is-wide p {
+    margin: 8px 0 0;
+    font-size: 0.85em;
+    color: var(--secondary);
+    text-align: center;
+}
+
 .post-single > .entry-cover figcaption {
     font-size: 0.8em;
 }
