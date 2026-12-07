@@ -9,7 +9,9 @@
 
 {{- /* Title */}}
 {{- /* Local copy of PaperMod head.html: only <title> differs, to match the other eknath.dev sites ("Page · Site · Eknath"). Re-diff after updating the theme. */}}
-<title>{{ if .IsHome }}{{ site.Params.homeTitle | default site.Title }}{{ else }}{{ .Title }} · {{ site.Title }} · Eknath{{ end }}</title>
+{{- /* Search engines show about 60 characters of a title and 155 of a description: the page title is shortened to fit its suffix, the description is cut at a word. */}}
+{{- $suffix := printf " · %s · Eknath" site.Title }}
+<title>{{ if .IsHome }}{{ site.Params.homeTitle | default site.Title }}{{ else }}{{ .Title | truncate (sub 62 (strings.RuneCount $suffix)) }}{{ $suffix }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
@@ -19,9 +21,9 @@
     {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
-<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
-    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
-    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
+<meta name="description" content="{{- with .Description }}{{ . | plainify | truncate 160 }}{{- else }}{{- if or .IsPage .IsSection}}
+    {{- .Summary | default (printf "%s - %s" .Title  site.Title) | plainify | truncate 160 }}{{- else }}
+    {{- with site.Params.description }}{{ . | plainify | truncate 160 }}{{- end }}{{- end }}{{- end -}}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
 <link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
 {{- if site.Params.analytics.google.SiteVerificationTag }}

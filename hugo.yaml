@@ -91,6 +91,7 @@ outputs:
   - RSS
   - JSON # necessary for search
   - RECENT
+  - LLMS
   section:
   - HTML
   - RSS
@@ -105,6 +106,11 @@ markup:
       unsafe: true
 
 outputFormats:
+  LLMS:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
   RECENT:
     mediaType: application/json
     baseName: recent
