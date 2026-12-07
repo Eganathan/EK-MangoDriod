@@ -102,4 +102,4 @@ char s;
 
 ---
 
-*Note: This article was originally published on Blogger on January 29, 2022 and imported to MangoDriod.*
+*Note: This article was originally published on Blogger on January 29, 2022 and imported to this blog.*

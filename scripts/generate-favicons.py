@@ -41,7 +41,7 @@ def points(path):
     return out
 
 svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n'
-svg += '  <title>MangoDriod</title>\n'
+svg += '  <title>Blog</title>\n'
 svg += ''.join(f'  <path fill="{color}" d="{path}"/>\n' for color, path in SHAPES)
 (STATIC / 'favicon.svg').write_text(svg + '</svg>\n')
 mask = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="black">\n'

@@ -70,4 +70,4 @@ class TestJavaCollection1 {
 
 ---
 
-*Note: This article was originally published on Blogger on February 11, 2022 and imported to MangoDriod.*
+*Note: This article was originally published on Blogger on February 11, 2022 and imported to this blog.*

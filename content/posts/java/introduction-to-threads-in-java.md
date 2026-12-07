@@ -79,4 +79,4 @@ A thread exists only in any one of these states at a time, lets look at them one
 
 ---
 
-*Note: This article was originally published on Blogger on February 12, 2022 and imported to MangoDriod.*
+*Note: This article was originally published on Blogger on February 12, 2022 and imported to this blog.*

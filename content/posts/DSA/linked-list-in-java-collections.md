@@ -68,4 +68,4 @@ LinkedList arraysFromVector = new LinkedList( VariableNameOfTheCollection );
 
 ---
 
-*Note: This article was originally published on Blogger on February 23, 2022 and imported to MangoDriod.*
+*Note: This article was originally published on Blogger on February 23, 2022 and imported to this blog.*

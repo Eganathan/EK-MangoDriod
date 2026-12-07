@@ -70,4 +70,4 @@ If you have any suggestions or improvements for the code, let's have a conversat
 
 ---
 
-*Note: This article was originally published on Blogger on January 14, 2024 and imported to MangoDriod.*
+*Note: This article was originally published on Blogger on January 14, 2024 and imported to this blog.*

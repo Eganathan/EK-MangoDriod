@@ -5,7 +5,7 @@ Personal maintenance reference. This file is outside `content/` and is not publi
 ## Project Structure
 
 ```
-mangoDriod/
+blog/
 ├── content/
 │   ├── posts/          ← all blog posts live here
 │   │   ├── ai-ml/

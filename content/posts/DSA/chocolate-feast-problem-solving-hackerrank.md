@@ -43,4 +43,4 @@ public static int chocolateFeast(int n, int c, int m) {
 
 ---
 
-*Note: This article was originally published on Blogger on February 20, 2022 and imported to MangoDriod.*
+*Note: This article was originally published on Blogger on February 20, 2022 and imported to this blog.*
