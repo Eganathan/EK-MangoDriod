@@ -96,20 +96,10 @@ MCP servers extend Claude's capabilities through a standardized protocol (see [G
 
 4. **Live Updates**: The index updates as you modify code, staying in sync with your project.
 
-```
-┌─────────────────┐      MCP Protocol      ┌─────────────────┐
-│   Claude Code   │ ◄──────────────────────► │     Serena      │
-│    (Client)     │                          │   (MCP Server)  │
-└─────────────────┘                          └────────┬────────┘
-                                                      │
-                                                      │ LSP
-                                                      ▼
-                                             ┌─────────────────┐
-                                             │  Language Server │
-                                             │  (kotlin-ls,    │
-                                             │   tsserver, etc) │
-                                             └─────────────────┘
-```
+{{< tool name="diagram" title="How Claude Code, Serena and the language server connect" caption="Claude Code talks to Serena over MCP. Serena asks a language server (for example kotlin-ls or tsserver) over LSP." >}}
+Claude Code (client) <-> Serena (MCP server): MCP protocol
+Serena (MCP server) -> Language server: LSP
+{{< /tool >}}
 
 ---
 

@@ -40,19 +40,13 @@ That sting was my wake-up call. It forced a rule:
 
 In an age of hyper-abundance, the value of raw data approaches zero, while the value of **experimentation, synthesis, and deep reflection** approaches infinity.
 
-```
-   HIGH LEVERAGE  ┌─────────────────────────────────┐
-    (Timeless)    │        WISDOM & CLARITY         │ ◄── Deep Reflection & Quiet Stillness
-                  ├─────────────────────────────────┤
-                  │       ACTION & CREATION         │ ◄── Building, Failing & Shipping
-                  ├─────────────────────────────────┤
-                  │      KNOWLEDGE & SYNTHESIS      │ ◄── Mental Models & Connecting Dots
-                  ├─────────────────────────────────┤
-                  │      STRUCTURED INFORMATION     │ ◄── Curation & Problem-Driven Pull
-                  ├─────────────────────────────────┤
-   LOW LEVERAGE   │       CHAOS, HYPE & NOISE       │ ◄── Infinite Feeds & 30-Second Reels
-    (Fleeting)    └─────────────────────────────────┘
-```
+| Leverage | Level | What it looks like |
+|---|---|---|
+| High (timeless) | **Wisdom and clarity** | Deep reflection and quiet stillness |
+| | **Action and creation** | Building, failing and shipping |
+| | **Knowledge and synthesis** | Mental models and connecting the dots |
+| | **Structured information** | Curation and problem-driven pull |
+| Low (fleeting) | **Chaos, hype and noise** | Infinite feeds and 30-second reels |
 
 1. **Chaos, Hype & Noise:** Algorithmic feeds, rage-bait, and tech gossip. It triggers dopamine while draining your attention span. **Rule:** Cut it ruthlessly.
 2. **Structured Information:** Official docs, RFCs, and high-signal engineering blogs. **Trap:** The "Read Later" graveyard (owning a bookmark $\neq$ understanding). **Rule:** Use a *just-in-time pull* model—read with an active problem in mind.

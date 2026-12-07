@@ -42,19 +42,12 @@ For years, Android developers relied on `systrace` and `atrace`. While useful, S
 
 Google engineered **Perfetto** from the ground up to unify tracing across the entire stack — Android OS (from Android 9/10+), Linux, Chrome, and native/userspace applications.
 
-```
-+-------------------------------------------------------------------------+
-|                              Perfetto Stack                             |
-+-------------------------------------------------------------------------+
-|  Data Sources: Kernel ftrace | App Trace points | heapprofd | GPU/Power |
-+-------------------------------------------------------------------------+
-|  Collection:   traced daemon (Lock-free Shared Memory Ring Buffers)      |
-+-------------------------------------------------------------------------+
-|  Storage:      Compact, streaming Protobuf format (.perfetto-trace)     |
-+-------------------------------------------------------------------------+
-|  Analysis:     Trace Processor (SQL engine) + ui.perfetto.dev (Canvas)  |
-+-------------------------------------------------------------------------+
-```
+| Layer | What it is |
+|---|---|
+| **Data sources** | Kernel ftrace, app trace points, heapprofd, GPU and power |
+| **Collection** | The `traced` daemon, using lock-free shared-memory ring buffers |
+| **Storage** | A compact, streaming Protobuf format (`.perfetto-trace`) |
+| **Analysis** | Trace Processor (a SQL engine) and `ui.perfetto.dev` (a canvas UI) |
 
 ### Why Perfetto Stands Out
 
@@ -257,21 +250,11 @@ When you open a trace in [ui.perfetto.dev](https://ui.perfetto.dev), the interfa
 | `F` | Focus / zoom to fit selected slice |
 | `?` | Show all keyboard shortcuts |
 
-```
-+--------------------------------------------------------------------------------+
-|  Time: 0s               2s               4s               6s               8s  |
-+--------------------------------------------------------------------------------+
-| CPU 0-7:  [|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||]  |
-|                                                                                |
-| Process: com.example.myapp (PID: 14203)                                        |
-|   ├─ Main Thread (14203)                                                       |
-|   │    [Choreographer#doFrame] -> [inflate] -> [bindViewHolder]                |
-|   ├─ RenderThread (14220)                                                      |
-|   │    [DrawFrame] -> [syncFrameState] -> [eglSwapBuffers]                     |
-|   └─ DefaultDispatcher-worker-1                                                |
-|        [FeedRepository:loadFeedData]                                           |
-+--------------------------------------------------------------------------------+
-```
+A trace of one app over about eight seconds shows the CPU load across all cores, then each thread of the process `com.example.myapp` (PID 14203) as a row of slices:
+
+- **Main thread (14203):** `Choreographer#doFrame`, then `inflate`, then `bindViewHolder`.
+- **RenderThread (14220):** `DrawFrame`, then `syncFrameState`, then `eglSwapBuffers`.
+- **DefaultDispatcher-worker-1:** `FeedRepository:loadFeedData`.
 
 ### Key Tracks to Inspect
 

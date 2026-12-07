@@ -44,20 +44,12 @@ When you build software inside a vacuum—surrounded only by your familiar codeb
 
 Over time, this creates a quiet, invisible trap: **a local optimum.**
 
-```
-               [ The Known Unknowns ]
-           "I know I don't understand 
-            distributed consensus yet."
-                       ▲
-                       │
- [ The Known Knowns ]  │  [ The Unknown Unknowns ]
- "I know how to write  │  "I have no idea that my entire
-  clean business logic"│   architecture has an anti-pattern."
-───────────────────────┼────────────────────────────────────►
-                       │
-               [ The Unknown Knowns ]
-             "Intuition & tacit habits"
-```
+{{< tool name="quadrant" title="What you know, and what you know you know" x_label="How aware you are of the topic" y_label="How well you understand it" quadrants="Unknown knowns, Known knowns, Unknown unknowns, Known unknowns" caption="The four kinds of knowing, with one example of each." >}}
+Known knowns | 8 | 8 | I know how to write clean business logic
+Known unknowns | 8 | 2 | I know I don't understand distributed consensus yet
+Unknown unknowns | 2 | 2 | I have no idea that my entire architecture has an anti-pattern
+Unknown knowns | 2 | 8 | Intuition and tacit habits
+{{< /tool >}}
 
 In an isolated environment:
 * You don't realize there is an elegant compiler feature or type-safe paradigm that eliminates an entire class of runtime bugs—because you've never seen it used in anger.
