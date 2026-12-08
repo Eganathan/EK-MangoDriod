@@ -5,7 +5,7 @@
   padding: 14px 16px;
   margin: 10px 0;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--ek-radius-card, 12px);
   text-decoration: none;
   color: inherit;
   transition: border-color 0.2s, background 0.2s;
