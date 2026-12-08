@@ -7,10 +7,6 @@ powered: "no"
 
 menu:
   main:
-    - identifier: "search"
-      name: Search
-      url: /search/
-      weight: 1
     - identifier: "categories"
       name: Categories
       url: /categories/
@@ -92,6 +88,7 @@ outputs:
   - JSON # necessary for search
   - RECENT
   - LLMS
+  - SEARCH
   section:
   - HTML
   - RSS
@@ -105,7 +102,19 @@ markup:
     renderer:
       unsafe: true
 
+# The header search reads /search.json from every site; this lets the local previews read each other.
+server:
+  headers:
+    - for: /search.json
+      values:
+        Access-Control-Allow-Origin: "*"
+
 outputFormats:
+  SEARCH:
+    mediaType: application/json
+    baseName: search
+    isPlainText: true
+    notAlternative: true
   LLMS:
     mediaType: text/plain
     baseName: llms
