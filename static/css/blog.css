@@ -76,3 +76,9 @@ body.list,body.dark.list {
 .home-info .entry-header h1 { font-size:var(--ek-fs-hero);font-weight:800;letter-spacing:-.055em; }
 .entry-header h2,.post-title { font-weight:800; }
 .notebook-role { text-transform:uppercase;letter-spacing:.08em;font-size:10px; }
+/* Contents box: an expand/collapse chevron, nothing else changed */
+.toc details summary { display:flex;align-items:center;list-style:none; }
+.toc details summary::-webkit-details-marker { display:none; }
+.toc details summary::after { content:"";width:7px;height:7px;margin:0 6px 0 auto;border-right:2px solid var(--ek-muted);border-bottom:2px solid var(--ek-muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s ease; }
+.toc details[open] summary::after { transform:rotate(-135deg) translateY(1px); }
+.toc details summary:focus-visible { outline:2px solid var(--ek-accent);outline-offset:4px;border-radius:6px; }
