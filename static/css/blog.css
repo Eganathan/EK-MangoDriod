@@ -79,3 +79,4 @@ body.list,body.dark.list {
 .toc summary { margin:0;color:var(--ek-accent); }
 .toc details summary { display:list-item;list-style:disclosure-closed inside;color:var(--ek-accent); }
 .toc details[open] summary { list-style-type:disclosure-open; }
+.toc a:hover { box-shadow:none; }
