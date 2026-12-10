@@ -5,7 +5,7 @@
   padding: 14px 16px;
   margin: 10px 0;
   border: 1px solid var(--border);
-  border-radius: var(--ek-radius-card, 12px);
+  border-radius: var(--ek-radius-card);
   text-decoration: none;
   color: inherit;
   transition: border-color 0.2s, background 0.2s;
@@ -24,7 +24,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--ek-radius-xs);
   background: var(--tertiary);
   color: var(--secondary);
 }
