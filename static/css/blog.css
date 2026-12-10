@@ -73,6 +73,9 @@ body.list,body.dark.list {
 .home-info .entry-header h1 { font-size:var(--ek-fs-hero);font-weight:800;letter-spacing:-.055em; }
 .entry-header h2,.post-title { font-weight:800; }
 .notebook-role { text-transform:uppercase;letter-spacing:.08em;font-size:10px; }
-/* Contents box: PaperMod's own look, with its disclosure triangle (expand and collapse) visible */
+/* Contents box: in the page flow (not floating), PaperMod's own look with its expand triangle */
+.toc { position:static;max-height:none;background:var(--ek-panel);border:1px solid var(--ek-border);border-radius:14px;padding:18px 22px; }
+.toc a,.toc .inner { color:var(--ek-muted); }
+.toc summary { margin:0;color:var(--ek-accent); }
 .toc details summary { display:list-item;list-style:disclosure-closed inside;color:var(--ek-accent); }
 .toc details[open] summary { list-style-type:disclosure-open; }
